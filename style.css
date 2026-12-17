@@ -1,0 +1,66 @@
+    body {
+      background-color: #0D0D0D;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Stylized Brush Logo Effect matching @yours_momos */
+    .brush-logo-yours {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.04em;
+      transform: skewX(-10deg) rotate(-2deg);
+      display: inline-block;
+      background: linear-gradient(135deg, #FF8A00 0%, #FF5500 50%, #E52E12 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(255, 107, 0, 0.35));
+    }
+
+    .brush-logo-momos {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.05em;
+      transform: skewX(-10deg) rotate(-2deg);
+      display: inline-block;
+      color: #FFFFFF;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Outlined Ghost Typography (Protees signature style) */
+    .text-outline-white {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.14);
+    }
+    .text-outline-dark {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(13, 13, 13, 0.12);
+    }
+
+    /* Vertical Accordion Text */
+    .vertical-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    /* Hide scrollbars cleanly */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom subtle grid background for dark sections */
+    .studio-grid {
+      background-image: 
+        radial-gradient(circle at 50% 42%, rgba(255, 107, 0, 0.16) 0%, rgba(13, 13, 13, 0) 62%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Accordion smooth flex transition */
+    .accordion-panel {
+      transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+    }

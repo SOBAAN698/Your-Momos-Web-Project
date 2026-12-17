@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOURS MOMOS — Cheesy, Spicy, Irresistible | Lahore</title>
+  <!-- Google Fonts: Anton & Oswald for bold condensed headlines, Plus Jakarta Sans for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="script.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased selection:bg-brand-orange selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-2.5 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION BAR (Modeled after Protees Header)           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-[#0D0D0D]/95 backdrop-blur-md border-b border-white/10">
+    <!-- Top Utility Bar: Search, Centered Brand Logo, Account/Tracker & Bag -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Left: Quick Search & Location Pill -->
+      <div class="flex items-center gap-3 flex-1">
+        <button onclick="openSearchModal()" aria-label="Search Menu" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-white transition">
+          <i class="fa-solid fa-magnifying-glass text-sm"></i>
+        </button>
+        <a href="#footer-location" class="hidden md:inline-flex items-center gap-2 text-xs font-medium text-neutral-400 hover:text-white transition bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+          <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+          <span>Gulberg III, Lahore</span>
+        </a>
+      </div>
+
+      <!-- Center: Stylized YOURS MOMOS Brush Logo -->
+      <a href="#" class="flex flex-col items-center justify-center group select-none">
+        <div class="flex items-baseline gap-1.5 leading-none">
+          <span class="brush-logo-yours text-2xl sm:text-3xl tracking-wider">YOURS</span>
+          <span class="brush-logo-momos text-2xl sm:text-3xl tracking-wider">MOMOS</span>
+        </div>
+        <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.28em] text-neutral-400 uppercase mt-0.5 group-hover:text-brand-orange transition">
+          CHEESY • SPICY • IRRESISTIBLE
+        </span>
+      </a>
+
+      <!-- Right: Order Tracker / Account & Cart Bag -->
+      <div class="flex items-center justify-end gap-2.5 sm:gap-3 flex-1">
+        <button onclick="scrollToTracker()" title="Track Your Order" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-white transition">
+          <i class="fa-regular fa-user text-sm"></i>
+        </button>
+        <button onclick="toggleCartDrawer(true)" aria-label="Open Cart Bag" class="relative h-10 px-3.5 sm:px-4 rounded-full bg-white/10 hover:bg-brand-orange border border-white/15 hover:border-brand-orange flex items-center gap-2 text-white transition group">
+          <i class="fa-solid fa-bag-shopping text-sm"></i>
+          <span class="hidden sm:inline text-xs font-bold tracking-wider uppercase">BAG</span>
+          <span id="headerCartCount" class="min-w-[20px] h-5 px-1.5 rounded-full bg-brand-orange group-hover:bg-black text-white text-[11px] font-extrabold flex items-center justify-center transition">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Second Row: Category Navigation Links (Protees Signature Bar) -->
+    <nav class="border-t border-white/10 bg-[#0D0D0D]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-start md:justify-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar py-2.5 text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase whitespace-nowrap">
+          <button onclick="jumpToMenuCategory('Steam Momos')" class="text-neutral-300 hover:text-brand-orange transition flex items-center gap-1">
+            STEAM MOMOS <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
+          </button>
+          <button onclick="jumpToMenuCategory('Fried Momos')" class="text-neutral-300 hover:text-brand-orange transition flex items-center gap-1">
+            FRIED MOMOS <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
+          </button>
+          <button onclick="jumpToMenuCategory('Pasta')" class="text-neutral-300 hover:text-brand-orange transition">
+            PASTA
+          </button>
+          <button onclick="jumpToMenuCategory('Fries')" class="text-neutral-300 hover:text-brand-orange transition">
+            FRIES
+          </button>
+          <button onclick="jumpToMenuCategory('Loaded Fries')" class="text-neutral-300 hover:text-brand-orange transition">
+            LOADED FRIES
+          </button>
+          <a href="#platters-section" class="text-neutral-300 hover:text-brand-orange transition">
+            PLATTERS &amp; DEALS
+          </a>
+          <button onclick="openPlatterBuilder()" class="inline-flex items-center gap-1.5 text-white hover:text-brand-orange transition">
+            <span>BUILD YOUR PLATTER</span>
+            <span class="px-2 py-0.5 rounded bg-brand-red text-white text-[10px] font-extrabold tracking-wider">
+              +15% OFF
+            </span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. INTERACTIVE HERO CAROUSEL SHOWCASE (Dark Theme + Callout Pins)     -->
+  <!-- ===================================================================== -->
+  <section class="relative studio-grid border-b border-white/10 overflow-hidden select-none">
+    <!-- Giant Background Watermark Typography (Protees Style) -->
+    <div id="heroWatermark" class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
+      <span class="font-display text-[19vw] leading-none uppercase tracking-tighter text-outline-white whitespace-nowrap">
+        STEAM MOMOS
+      </span>
+    </div>
+
+    <!-- Top Shelf Hanging Accent Bar (Visual nod to Protees hero rack) -->
+    <div class="w-full h-2 bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-10 sm:pb-14 relative z-10">
+      <!-- Slide Stage -->
+      <div class="relative min-h-[430px] sm:min-h-[490px] flex flex-col items-center justify-center">
+        
+        <!-- Left / Right Carousel Controls -->
+        <button onclick="prevHeroSlide()" aria-label="Previous Signature Dish" class="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-brand-orange border border-white/15 text-white flex items-center justify-center backdrop-blur-md transition shadow-lg">
+          <i class="fa-solid fa-chevron-left text-sm"></i>
+        </button>
+        <button onclick="nextHeroSlide()" aria-label="Next Signature Dish" class="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-brand-orange border border-white/15 text-white flex items-center justify-center backdrop-blur-md transition shadow-lg">
+          <i class="fa-solid fa-chevron-right text-sm"></i>
+        </button>
+
+        <!-- Center Dish Visual + Floating Interactive Callout Pins -->
+        <div class="relative w-full max-w-3xl mx-auto flex items-center justify-center my-2 sm:my-4">
+          <!-- Glowing Radial Halo behind Food -->
+          <div class="absolute w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-brand-red/30 via-brand-orange/25 to-transparent blur-3xl pointer-events-none"></div>
+
+          <!-- Dish Image Container -->
+          <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full p-2 bg-gradient-to-b from-white/15 to-white/5 border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.85)] animate-float">
+            <img id="heroDishImg"
+                 src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=900&q=85"
+                 onerror="this.src='https://placehold.co/600x600/161616/FF6B00?text=YOURS+MOMOS'"
+                 alt="Signature Dish"
+                 class="w-full h-full object-cover rounded-full" />
+            
+            <!-- Price Tag Pill on Dish Edge -->
+            <div id="heroPriceBadge" class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-[#0D0D0D]/95 border border-brand-orange/60 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-white shadow-xl whitespace-nowrap">
+              6 pcs Rs. 350 <span class="text-brand-orange mx-1">|</span> 12 pcs Rs. 650
+            </div>
+          </div>
+
+          <!-- Callout Pin 1 (Top Left) -->
+          <div id="callout1" class="hidden sm:flex items-center gap-2.5 absolute top-6 left-2 md:left-6 bg-[#141414]/95 border border-white/15 px-3.5 py-2 rounded-xl shadow-2xl backdrop-blur-md z-20 transition-all duration-300">
+            <span class="relative flex h-5 w-5 items-center justify-center rounded-full bg-brand-orange text-white text-[10px]">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"></span>
+              <i class="fa-solid fa-check relative"></i>
+            </span>
+            <span id="callout1Text" class="text-xs font-bold text-white tracking-wide">Hand-Folded Daily</span>
+          </div>
+
+          <!-- Callout Pin 2 (Middle Right) -->
+          <div id="callout2" class="hidden sm:flex items-center gap-2.5 absolute top-1/2 -translate-y-1/2 right-0 md:right-2 bg-[#141414]/95 border border-white/15 px-3.5 py-2 rounded-xl shadow-2xl backdrop-blur-md z-20 transition-all duration-300">
+            <span class="relative flex h-5 w-5 items-center justify-center rounded-full bg-brand-orange text-white text-[10px]">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"></span>
+              <i class="fa-solid fa-fire relative"></i>
+            </span>
+            <span id="callout2Text" class="text-xs font-bold text-white tracking-wide">100% Juicy Chicken Filling</span>
+          </div>
+
+          <!-- Callout Pin 3 (Bottom Left) -->
+          <div id="callout3" class="hidden sm:flex items-center gap-2.5 absolute bottom-8 left-4 md:left-10 bg-[#141414]/95 border border-white/15 px-3.5 py-2 rounded-xl shadow-2xl backdrop-blur-md z-20 transition-all duration-300">
+            <span class="relative flex h-5 w-5 items-center justify-center rounded-full bg-brand-orange text-white text-[10px]">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"></span>
+              <i class="fa-solid fa-pepper-hot relative"></i>
+            </span>
+            <span id="callout3Text" class="text-xs font-bold text-white tracking-wide">Signature Dynamite &amp; Chili Dip</span>
+          </div>
+        </div>
+
+        <!-- Mobile Callout Pills (Visible on small screens) -->
+        <div class="flex sm:hidden flex-wrap items-center justify-center gap-2 mt-4 mb-2">
+          <span id="mCallout1" class="text-[11px] font-semibold bg-white/10 border border-white/10 px-2.5 py-1 rounded-full text-neutral-200">✓ Hand-Folded Daily</span>
+          <span id="mCallout2" class="text-[11px] font-semibold bg-white/10 border border-white/10 px-2.5 py-1 rounded-full text-neutral-200">✓ 100% Juicy Chicken</span>
+        </div>
+
+        <!-- Slide Counter & Huge Condensed Title (Exact Protees Layout) -->
+        <div class="text-center mt-4 sm:mt-6 z-20">
+          <div class="inline-flex items-center gap-3 text-xs font-extrabold tracking-[0.25em] text-brand-orange uppercase mb-1">
+            <span class="w-6 h-[2px] bg-brand-orange"></span>
+            <span id="heroSlideCounter">01 / 05</span>
+            <span class="w-6 h-[2px] bg-brand-orange"></span>
+          </div>
+
+          <h1 id="heroSlideTitle" class="font-display text-4xl sm:text-6xl md:text-7xl uppercase tracking-tight leading-none text-white">
+            STEAM <span class="text-outline-white !text-transparent" style="-webkit-text-stroke: 1.5px #FFFFFF;">MOMOS</span>
+          </h1>
+          <p id="heroSlideSubtitle" class="text-xs sm:text-sm text-neutral-400 max-w-lg mx-auto mt-2">
+            Delicate steamed dumplings stuffed with seasoned minced chicken, served piping hot with spicy red &amp; green chili dips.
+          </p>
+
+          <!-- Bottom Pagination Bars + "ORDER THIS ->" CTA -->
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+            <!-- Progress Bars -->
+            <div id="heroDots" class="flex items-center gap-2">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-3">
+              <button id="heroQuickOrderBtn" onclick="quickAddHeroItem()" class="group inline-flex items-center gap-2.5 bg-brand-orange hover:bg-brand-red text-white font-condensed font-bold text-sm sm:text-base tracking-wider uppercase px-6 py-2.5 rounded-full transition shadow-[0_0_25px_rgba(255,107,0,0.4)]">
+                <span>ORDER THIS</span>
+                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+              </button>
+              <button onclick="jumpToHeroCategory()" class="inline-flex items-center gap-2 border-b-2 border-white/40 hover:border-brand-orange pb-1 text-xs font-bold tracking-[0.18em] uppercase text-white hover:text-brand-orange transition">
+                VIEW MENU <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. FEATURED PROMO BANNER & MARQUEE TICKER (Protees Split Card)        -->
+  <!-- ===================================================================== -->
+  <section class="bg-[#0D0D0D] pt-10 pb-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Featured Dark Split Card -->
+      <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#161616] via-[#1C1410] to-[#2B1208] border border-white/10 p-7 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
+        <div class="max-w-xl z-10 text-center lg:text-left">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-orange/20 border border-brand-orange/40 text-brand-orange text-[11px] font-extrabold tracking-[0.2em] uppercase mb-3">
+            MOMO PRIZE ROUND • SIGNATURE COMBOS
+          </span>
+          <h2 class="font-display text-4xl sm:text-5xl md:text-6xl uppercase leading-[0.95] tracking-tight text-white">
+            SIGNATURE <br class="hidden sm:inline" />
+            <span class="text-brand-orange">PLATTERS</span> COLLECTION
+          </h2>
+          <p class="text-neutral-300 text-sm sm:text-base mt-3 leading-relaxed">
+            Cheesy, spicy &amp; irresistible combos loaded with Steam Momos, Kurkure Fried Momos, Chicken Alfredo Pasta, and chilled drinks — starting at <strong class="text-white">Rs. 929</strong>.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <a href="#platters-section" class="inline-flex items-center gap-3 bg-white hover:bg-brand-orange text-black hover:text-white font-condensed font-bold text-sm tracking-widest uppercase px-6 py-3.5 rounded-full transition shadow-lg">
+              <span>EXPLORE DEALS</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <button onclick="openPlatterBuilder()" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-condensed font-bold text-sm tracking-widest uppercase px-6 py-3.5 rounded-full border border-white/15 transition">
+              <span>MAKE YOUR OWN PLATTER</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Visual Collage -->
+        <div class="relative w-full max-w-md flex items-center justify-center">
+          <div class="grid grid-cols-2 gap-3 w-full">
+            <div class="rounded-2xl overflow-hidden border border-white/10 bg-black/50 p-2">
+              <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x300/161616/FF6B00?text=Steam+Momos'" alt="Steam Momos" class="w-full h-32 sm:h-36 object-cover rounded-xl" />
+              <div class="pt-2 px-1 flex items-center justify-between text-xs font-bold">
+                <span>20pc All Flavour</span>
+                <span class="text-brand-orange">Rs. 1,299</span>
+              </div>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-white/10 bg-black/50 p-2 translate-y-3">
+              <img src="https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x300/161616/FF6B00?text=Alfredo+Pasta'" alt="Alfredo Pasta" class="w-full h-32 sm:h-36 object-cover rounded-xl" />
+              <div class="pt-2 px-1 flex items-center justify-between text-xs font-bold">
+                <span>Creamy Feast</span>
+                <span class="text-brand-orange">Rs. 929</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Quick-Filter Pills Bar (Exact Protees Pill Strip) -->
+      <div class="mt-6 flex items-center gap-3 overflow-x-auto no-scrollbar py-2">
+        <div class="w-16 h-9 rounded-full bg-gradient-to-r from-brand-red to-brand-orange shrink-0 flex items-center justify-center text-[10px] font-extrabold tracking-widest uppercase">
+          HOT 🔥
+        </div>
+        <button onclick="jumpToMenuCategory('ALL')" class="px-5 py-2 rounded-full bg-white text-black font-condensed font-bold text-xs tracking-widest uppercase shrink-0 hover:bg-brand-orange hover:text-white transition">
+          ALL MENU
+        </button>
+        <button onclick="jumpToMenuCategory('Steam Momos')" class="px-5 py-2 rounded-full bg-[#161616] border border-white/15 text-white font-condensed font-bold text-xs tracking-widest uppercase shrink-0 hover:border-brand-orange hover:text-brand-orange transition">
+          STEAM MOMOS
+        </button>
+        <button onclick="jumpToMenuCategory('Fried Momos')" class="px-5 py-2 rounded-full bg-[#161616] border border-white/15 text-white font-condensed font-bold text-xs tracking-widest uppercase shrink-0 hover:border-brand-orange hover:text-brand-orange transition">
+          FRIED KURKURE
+        </button>
+        <button onclick="jumpToMenuCategory('Pasta')" class="px-5 py-2 rounded-full bg-[#161616] border border-white/15 text-white font-condensed font-bold text-xs tracking-widest uppercase shrink-0 hover:border-brand-orange hover:text-brand-orange transition">
+          CREAMY PASTA
+        </button>
+        <button onclick="jumpToMenuCategory('Fries')" class="px-5 py-2 rounded-full bg-[#161616] border border-white/15 text-white font-condensed font-bold text-xs tracking-widest uppercase shrink-0 hover:border-brand-orange hover:text-brand-orange transition">
+          MASALA FRIES
+        </button>
+        <button onclick="jumpToMenuCategory('Loaded Fries')" class="px-5 py-2 rounded-full bg-[#161616] border border-white/15 text-white font-condensed font-bold text-xs tracking-widest uppercase shrink-0 hover:border-brand-orange hover:text-brand-orange transition">
+          LOADED FRIES
+        </button>
+        <a href="#platters-section" class="px-5 py-2 rounded-full bg-brand-red/20 border border-brand-red text-brand-orange font-condensed font-bold text-xs tracking-widest uppercase shrink-0 hover:bg-brand-red hover:text-white transition">
+          15% OFF PLATTERS
+        </a>
+      </div>
+    </div>
+
+    <!-- Kinetic Bold Marquee Strip (Protees Light/Dark High-Contrast Ticker) -->
+    <div class="mt-8 bg-[#F8F8F8] text-[#0D0D0D] py-3.5 border-y border-black/10 overflow-hidden">
+      <div class="flex whitespace-nowrap animate-marquee font-display text-xl sm:text-2xl uppercase tracking-wider">
+        <span class="mx-4">• STEAM MOMOS • FRIED KURKURE • ALFREDO PASTA • LOADED FRIES • LAHORE'S FAVORITE MOMOS • DELIVERY &amp; TAKEAWAY • FIRDOUS MARKET GULBERG III</span>
+        <span class="mx-4">• STEAM MOMOS • FRIED KURKURE • ALFREDO PASTA • LOADED FRIES • LAHORE'S FAVORITE MOMOS • DELIVERY &amp; TAKEAWAY • FIRDOUS MARKET GULBERG III</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. DEAL BANNER: "GET 15% OFF ON YOUR FIRST PLATTER" (Protees Promo)   -->
+  <!-- ===================================================================== -->
+  <section id="platters-section" class="bg-[#F8F8F8] text-[#0D0D0D] py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl overflow-hidden shadow-2xl border border-black/10 bg-[#0D0D0D] text-white">
+        <!-- Repeating Top Ticker Bar inside Banner (Exact Protees "BUY 2 GET 1 FREE" strip style) -->
+        <div class="bg-[#0D0D0D] border-b border-white/10 py-2 overflow-hidden">
+          <div class="flex whitespace-nowrap animate-marquee-fast text-[11px] font-extrabold tracking-[0.22em] text-brand-orange uppercase">
+            <span class="mx-4">★ GET 15% OFF ON YOUR FIRST PLATTER ★ FLAT 15% OFF ON ORDERS RS. 1500+ ★ LEVEL UP YOUR MOMO GAME ★</span>
+            <span class="mx-4">★ GET 15% OFF ON YOUR FIRST PLATTER ★ FLAT 15% OFF ON ORDERS RS. 1500+ ★ LEVEL UP YOUR MOMO GAME ★</span>
+            <span class="mx-4">★ GET 15% OFF ON YOUR FIRST PLATTER ★ FLAT 15% OFF ON ORDERS RS. 1500+ ★ LEVEL UP YOUR MOMO GAME ★</span>
+          </div>
+        </div>
+
+        <!-- Main Red-to-Orange Gradient Deal Showcase -->
+        <div class="bg-gradient-to-br from-[#C81D11] via-[#E52E12] to-[#FF6B00] p-6 sm:p-10 lg:p-12">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div>
+              <span class="inline-block bg-black/30 backdrop-blur-sm text-white text-xs font-extrabold tracking-[0.2em] uppercase px-3.5 py-1.5 rounded-full mb-3">
+                MOMO PRIZE ROUND — PICK YOUR PLATTER
+              </span>
+              <h2 class="font-display text-5xl sm:text-6xl md:text-7xl uppercase leading-[0.92] tracking-tight text-white">
+                PLATTERS &amp; COMBOS
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="bg-black/25 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2.5 text-xs sm:text-sm">
+                <span class="font-extrabold block text-brand-gold">FLAT 15% OFF AUTO-APPLIED</span>
+                <span class="text-white/90">On custom orders of Rs. 1,500+ (Food only)</span>
+              </div>
+              <button onclick="openPlatterBuilder()" class="bg-black hover:bg-neutral-900 text-white font-condensed font-bold text-sm tracking-widest uppercase px-6 py-4 rounded-2xl transition shadow-xl">
+                BUILD CUSTOM PLATTER →
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Signature Instagram Platters Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <!-- Platter 1: All Flavour Platter -->
+            <div class="bg-[#141414]/95 hover:bg-[#141414] border border-white/15 rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition group">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded bg-brand-red text-white text-[10px] font-extrabold tracking-widest uppercase">SIGNATURE DEAL</span>
+                  <div class="text-right">
+                    <span class="text-xs text-neutral-400 line-through mr-1.5">Rs. 1,500</span>
+                    <span class="font-display text-2xl sm:text-3xl text-brand-orange">RS. 1,299</span>
+                  </div>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-wide text-white group-hover:text-brand-orange transition">
+                  ALL FLAVOUR PLATTER
+                </h3>
+                <p class="text-xs sm:text-sm text-neutral-300 mt-2 leading-relaxed">
+                  • 4 pcs Green Chilli Momos • 4 pcs Dynamite Momos • 4 pcs Kurkure Momos • 4 pcs Cheese Momos • 4 pcs BBQ Momos + <strong class="text-white">500ml Cold Drink</strong>
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">20 PCS ASSORTED + DRINK</span>
+                <button onclick="addPlatterToCart('All Flavour Platter (20 pcs + 500ml Drink)', 1299, 'https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=400&q=80')" class="inline-flex items-center gap-2 bg-brand-orange hover:bg-white text-white hover:text-black font-condensed font-bold text-xs tracking-widest uppercase px-4 py-2.5 rounded-full transition">
+                  <i class="fa-solid fa-plus"></i> ADD PLATTER
+                </button>
+              </div>
+            </div>
+
+            <!-- Platter 2: Double Momos Platter -->
+            <div class="bg-[#141414]/95 hover:bg-[#141414] border border-white/15 rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition group">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded bg-brand-orange text-white text-[10px] font-extrabold tracking-widest uppercase">FOR TWO</span>
+                  <div class="text-right">
+                    <span class="text-xs text-neutral-400 line-through mr-1.5">Rs. 1,150</span>
+                    <span class="font-display text-2xl sm:text-3xl text-brand-orange">RS. 999</span>
+                  </div>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-wide text-white group-hover:text-brand-orange transition">
+                  DOUBLE MOMOS PLATTER
+                </h3>
+                <p class="text-xs sm:text-sm text-neutral-300 mt-2 leading-relaxed">
+                  • 6 pcs Kurkure / Dynamite Momos • 6 pcs Cheese / BBQ Momos • Small Crispy Fries + <strong class="text-white">350ml Cold Drink</strong>
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">12 PCS + FRIES + DRINK</span>
+                <button onclick="addPlatterToCart('Double Momos Platter (12 pcs + Fries + Drink)', 999, 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=400&q=80')" class="inline-flex items-center gap-2 bg-brand-orange hover:bg-white text-white hover:text-black font-condensed font-bold text-xs tracking-widest uppercase px-4 py-2.5 rounded-full transition">
+                  <i class="fa-solid fa-plus"></i> ADD PLATTER
+                </button>
+              </div>
+            </div>
+
+            <!-- Platter 3: Creamy Feast Platter -->
+            <div class="bg-[#141414]/95 hover:bg-[#141414] border border-white/15 rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition group">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded bg-white/15 text-white text-[10px] font-extrabold tracking-widest uppercase">PASTA + MOMOS</span>
+                  <div class="text-right">
+                    <span class="text-xs text-neutral-400 line-through mr-1.5">Rs. 1,050</span>
+                    <span class="font-display text-2xl sm:text-3xl text-brand-orange">RS. 929</span>
+                  </div>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-wide text-white group-hover:text-brand-orange transition">
+                  CREAMY FEAST PLATTER
+                </h3>
+                <p class="text-xs sm:text-sm text-neutral-300 mt-2 leading-relaxed">
+                  • 6 pcs Dynamite / BBQ Momos • Full Chicken Alfredo Creamy Pasta + <strong class="text-white">500ml Cold Drink</strong>
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">BEST VALUE COMBO</span>
+                <button onclick="addPlatterToCart('Creamy Feast Platter (6 pcs Momos + Alfredo Pasta + Drink)', 929, 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=400&q=80')" class="inline-flex items-center gap-2 bg-brand-orange hover:bg-white text-white hover:text-black font-condensed font-bold text-xs tracking-widest uppercase px-4 py-2.5 rounded-full transition">
+                  <i class="fa-solid fa-plus"></i> ADD PLATTER
+                </button>
+              </div>
+            </div>
+
+            <!-- Platter 4: Family King Platter -->
+            <div class="bg-[#141414]/95 hover:bg-[#141414] border border-white/15 rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition group">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded bg-brand-gold text-black text-[10px] font-extrabold tracking-widest uppercase">GO BIG • FAMILY FEAST</span>
+                  <div class="text-right">
+                    <span class="text-xs text-neutral-400 line-through mr-1.5">Rs. 2,650</span>
+                    <span class="font-display text-2xl sm:text-3xl text-brand-orange">RS. 2,299</span>
+                  </div>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-wide text-white group-hover:text-brand-orange transition">
+                  FAMILY KING PLATTER
+                </h3>
+                <p class="text-xs sm:text-sm text-neutral-300 mt-2 leading-relaxed">
+                  • 6 pcs Kurkure • 6 pcs BBQ • 6 pcs Dynamite Momos • Chicken Alfredo Pasta • Large Loaded Fries + <strong class="text-white">1.5 Ltr Drink</strong>
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">FEEDS 4–5 PEOPLE</span>
+                <button onclick="addPlatterToCart('Family King Platter (18 Momos + Pasta + Large Loaded Fries + 1.5L)', 2299, 'https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=400&q=80')" class="inline-flex items-center gap-2 bg-brand-orange hover:bg-white text-white hover:text-black font-condensed font-bold text-xs tracking-widest uppercase px-4 py-2.5 rounded-full transition">
+                  <i class="fa-solid fa-plus"></i> ADD PLATTER
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. INTERACTIVE ACCORDION COLLECTION SHOWCASE ("MENU. 05 CATEGORIES")  -->
+  <!-- ===================================================================== -->
+  <section class="bg-[#F8F8F8] text-[#0D0D0D] pb-16 pt-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header matching Protees "fit. | 14 COLLECTIONS" -->
+      <div class="flex items-end justify-between mb-6">
+        <h2 class="font-display text-5xl sm:text-6xl uppercase tracking-tight leading-none">
+          menu<span class="text-brand-orange">.</span>
+        </h2>
+        <div class="text-right">
+          <span class="font-display text-3xl sm:text-4xl leading-none block">05</span>
+          <span class="text-[10px] font-extrabold tracking-[0.22em] text-neutral-500 uppercase">CATEGORIES</span>
+        </div>
+      </div>
+
+      <!-- Horizontal Expanding Numbered Panels (01 to 05) -->
+      <div id="accordionContainer" class="flex flex-col lg:flex-row gap-3 h-auto lg:h-[430px]">
+        <!-- Populated & controlled dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. "TRENDING" MENU GRID WITH TABS & PORTION SELECTOR (Light Theme)    -->
+  <!-- ===================================================================== -->
+  <section id="menu-section" class="bg-[#F8F8F8] text-[#0D0D0D] py-12 sm:py-16 border-t border-black/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-tight leading-none">
+            Trending
+          </h2>
+          <p class="text-xs sm:text-sm text-neutral-600 mt-1.5">
+            Select portion size (6 pcs / 12 pcs or Regular / Large) and add straight to your bag.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs (Protees Pill Tabs) -->
+        <div id="menuFilterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Menu Cards Grid -->
+      <div id="menuCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. SPLIT FEATURE CARDS ("FRESHLY STEAMED" & "CUSTOM PLATTER")         -->
+  <!-- ===================================================================== -->
+  <section class="bg-[#F8F8F8] text-[#0D0D0D] pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Left Card: Light Clean Architecture -->
+        <div class="rounded-3xl bg-white border border-black/10 p-8 sm:p-10 flex flex-col justify-between shadow-sm relative overflow-hidden">
+          <div>
+            <span class="text-[11px] font-extrabold tracking-[0.22em] text-brand-orange uppercase">
+              KITCHEN CRAFT • GULBERG III
+            </span>
+            <h3 class="font-display text-4xl sm:text-5xl uppercase tracking-tight leading-none mt-2">
+              Freshly steamed.
+            </h3>
+            <p class="text-sm text-neutral-600 mt-3 max-w-md leading-relaxed">
+              Every dumpling is hand-folded fresh to order with juicy marinated chicken, authentic spices, and our house-made spicy red &amp; green chili sauces.
+            </p>
+          </div>
+          <div class="mt-8 flex items-center justify-between">
+            <button onclick="jumpToMenuCategory('Steam Momos')" class="inline-flex items-center gap-2.5 bg-[#0D0D0D] hover:bg-brand-orange text-white font-condensed font-bold text-xs tracking-widest uppercase px-6 py-3.5 rounded-full transition">
+              <span>EXPLORE STEAM MOMOS</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <div class="flex items-center gap-2 text-xs font-bold text-neutral-500">
+              <i class="fa-solid fa-fire-burner text-brand-orange text-lg"></i>
+              <span>Made to Order</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: Dark Contrast Custom Platter Builder Card -->
+        <div class="rounded-3xl bg-[#0D0D0D] text-white border border-white/10 p-8 sm:p-10 flex flex-col justify-between shadow-xl relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-brand-orange/20 blur-2xl pointer-events-none"></div>
+          <div>
+            <span class="text-[11px] font-extrabold tracking-[0.22em] text-brand-orange uppercase">
+              BUNDLE OFFER • 15% OFF
+            </span>
+            <h3 class="font-display text-4xl sm:text-5xl uppercase tracking-tight leading-none mt-2">
+              Build your platter.
+            </h3>
+            <p class="text-sm text-neutral-300 mt-3 max-w-md leading-relaxed">
+              Mix &amp; match any momos, pasta, or loaded fries totaling <strong class="text-white">Rs. 1,500+</strong> and automatically unlock <strong class="text-brand-orange">15% OFF</strong> your entire food order.
+            </p>
+          </div>
+          <div class="mt-8 flex items-center justify-between">
+            <button onclick="openPlatterBuilder()" class="inline-flex items-center gap-2.5 bg-brand-orange hover:bg-white text-white hover:text-black font-condensed font-bold text-xs tracking-widest uppercase px-6 py-3.5 rounded-full transition shadow-lg">
+              <span>START BUILDING</span>
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </button>
+            <span class="text-xs font-extrabold tracking-widest uppercase text-brand-gold">
+              MIN RS. 1,500
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. SOCIAL PROOF, CUSTOMER REVIEWS & INSTAGRAM STRIP                   -->
+  <!-- ===================================================================== -->
+  <section class="bg-[#F8F8F8] text-[#0D0D0D] pb-16 border-t border-black/10 pt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Giant Counter Headline matching Protees "200,000+ fans." -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <h2 class="font-display text-6xl sm:text-7xl md:text-8xl uppercase leading-[0.88] tracking-tight">
+            5,000+ <br />
+            <span class="text-neutral-400">momo lovers.</span>
+            <span class="block font-sans text-xs tracking-widest text-neutral-500 mt-3 normal-case">Sample figures and reviews for a student project demo, not real customer feedback.</span>
+          </h2>
+        </div>
+
+        <!-- Rating Stat Boxes (Exact Protees 3-Box Layout) -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md w-full">
+          <div class="bg-white border border-black/10 rounded-2xl p-4 text-center shadow-sm">
+            <div class="font-display text-2xl sm:text-3xl text-[#0D0D0D]">4.9<span class="text-brand-orange">★</span></div>
+            <div class="text-[10px] font-extrabold tracking-widest text-neutral-500 uppercase mt-1">SAMPLE RATING</div>
+          </div>
+          <div class="bg-white border border-black/10 rounded-2xl p-4 text-center shadow-sm">
+            <div class="font-display text-2xl sm:text-3xl text-[#0D0D0D]">1,450+</div>
+            <div class="text-[10px] font-extrabold tracking-widest text-neutral-500 uppercase mt-1">SAMPLE REVIEWS</div>
+          </div>
+          <div class="bg-white border border-black/10 rounded-2xl p-4 text-center shadow-sm">
+            <div class="font-display text-2xl sm:text-3xl text-[#0D0D0D]">100%</div>
+            <div class="text-[10px] font-extrabold tracking-widest text-neutral-500 uppercase mt-1">FRESH DAILY</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="bg-white border border-black/10 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-9 h-9 rounded-full bg-[#0D0D0D] text-white font-bold text-xs flex items-center justify-center">AH</div>
+              <div>
+                <div class="text-xs font-extrabold">Ahmad Rahim</div>
+                <div class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Sample review (demo)</div>
+              </div>
+            </div>
+            <div class="text-brand-orange text-xs mb-2">★★★★★</div>
+            <p class="text-xs text-neutral-600 leading-relaxed">
+              "Best steam momos in Firdous Market! The Dynamite &amp; Chicken Cheese momos are super juicy and their spicy red dip hits different."
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-black/5 flex items-center justify-between text-[11px] font-bold text-neutral-500">
+            <span>Chicken Cheese Momos</span>
+            <button onclick="jumpToMenuCategory('Steam Momos')" class="text-black hover:text-brand-orange">VIEW →</button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-black/10 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-9 h-9 rounded-full bg-[#0D0D0D] text-white font-bold text-xs flex items-center justify-center">ZK</div>
+              <div>
+                <div class="text-xs font-extrabold">Zainab Khalid</div>
+                <div class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Sample review (demo)</div>
+              </div>
+            </div>
+            <div class="text-brand-orange text-xs mb-2">★★★★★</div>
+            <p class="text-xs text-neutral-600 leading-relaxed">
+              "Ordered the Creamy Feast Platter for Rs. 929 — the Chicken Alfredo Pasta was rich and creamy, and the BBQ momos arrived piping hot!"
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-black/5 flex items-center justify-between text-[11px] font-bold text-neutral-500">
+            <span>Creamy Feast Platter</span>
+            <a href="#platters-section" class="text-black hover:text-brand-orange">VIEW →</a>
+          </div>
+        </div>
+
+        <div class="bg-white border border-black/10 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-9 h-9 rounded-full bg-[#0D0D0D] text-white font-bold text-xs flex items-center justify-center">UM</div>
+              <div>
+                <div class="text-xs font-extrabold">Usman Tariq</div>
+                <div class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Sample review (demo)</div>
+              </div>
+            </div>
+            <div class="text-brand-orange text-xs mb-2">★★★★★</div>
+            <p class="text-xs text-neutral-600 leading-relaxed">
+              "Kurkure Crunchy Fried Momos + Signature Chicken Loaded Fries are an unbeatable combination. Easily my go-to late-night spot in Lahore."
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-black/5 flex items-center justify-between text-[11px] font-bold text-neutral-500">
+            <span>Kurkure Fried Momos</span>
+            <button onclick="jumpToMenuCategory('Fried Momos')" class="text-black hover:text-brand-orange">VIEW →</button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-black/10 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-9 h-9 rounded-full bg-[#0D0D0D] text-white font-bold text-xs flex items-center justify-center">SA</div>
+              <div>
+                <div class="text-xs font-extrabold">Sara Ahmed</div>
+                <div class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Sample review (demo)</div>
+              </div>
+            </div>
+            <div class="text-brand-orange text-xs mb-2">★★★★★</div>
+            <p class="text-xs text-neutral-600 leading-relaxed">
+              "The All Flavour 20-piece Platter let us try every single flavor. Green Chilli and Alfredo Momos are 10/10. Super fast WhatsApp ordering!"
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-black/5 flex items-center justify-between text-[11px] font-bold text-neutral-500">
+            <span>All Flavour Platter</span>
+            <a href="#platters-section" class="text-black hover:text-brand-orange">VIEW →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instagram Community Strip -->
+      <div class="mt-14">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <a href="https://instagram.com/yours_momos" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden bg-black">
+            <img src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x400/161616/FF6B00?text=@yours_momos'" alt="Yours Momos Steam" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
+              <span class="text-white text-xs font-bold"><i class="fa-brands fa-instagram text-brand-orange mr-1"></i> Steaming Hot</span>
+            </div>
+          </a>
+          <a href="https://instagram.com/yours_momos" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden bg-black">
+            <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x400/161616/FF6B00?text=@yours_momos'" alt="Kurkure Fried Momos" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
+              <span class="text-white text-xs font-bold"><i class="fa-brands fa-instagram text-brand-orange mr-1"></i> Kurkure Crunch</span>
+            </div>
+          </a>
+          <a href="https://instagram.com/yours_momos" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden bg-black">
+            <img src="https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x400/161616/FF6B00?text=@yours_momos'" alt="Alfredo Pasta" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
+              <span class="text-white text-xs font-bold"><i class="fa-brands fa-instagram text-brand-orange mr-1"></i> Alfredo Creamy</span>
+            </div>
+          </a>
+          <a href="https://instagram.com/yours_momos" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden bg-black">
+            <img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x400/161616/FF6B00?text=@yours_momos'" alt="Loaded Fries" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
+              <span class="text-white text-xs font-bold"><i class="fa-brands fa-instagram text-brand-orange mr-1"></i> Loaded Cheese Fries</span>
+            </div>
+          </a>
+        </div>
+        <div class="text-center mt-5">
+          <a href="https://instagram.com/yours_momos" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold tracking-[0.22em] text-neutral-500 hover:text-brand-orange uppercase transition">
+            #YOURSMOMOS • TAG @YOURS_MOMOS
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. DARK FOOTER WITH LIVE ORDER TRACKER & GIANT WATERMARK (Protees)    -->
+  <!-- ===================================================================== -->
+  <footer id="footer-location" class="bg-[#0D0D0D] text-white border-t border-white/10 pt-14 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Promise Badges Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pb-12 border-b border-white/10 text-xs">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-brand-orange/15 text-brand-orange flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-motorcycle"></i>
+          </span>
+          <div>
+            <div class="font-bold uppercase tracking-wider">Fast Lahore Delivery</div>
+            <div class="text-neutral-400">Gulberg, DHA, Model Town &amp; more</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-brand-orange/15 text-brand-orange flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-fire"></i>
+          </span>
+          <div>
+            <div class="font-bold uppercase tracking-wider">Steamed Fresh</div>
+            <div class="text-neutral-400">100% Halal &amp; hand-folded daily</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-brand-orange/15 text-brand-orange flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-percent"></i>
+          </span>
+          <div>
+            <div class="font-bold uppercase tracking-wider">15% Platter Discount</div>
+            <div class="text-neutral-400">Auto-applied on Rs. 1,500+ food</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-brand-orange/15 text-brand-orange flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-whatsapp"></i>
+          </span>
+          <div>
+            <div class="font-bold uppercase tracking-wider">Direct WhatsApp Order</div>
+            <div class="text-neutral-400">0329-8830406</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Footer Columns: Track Order + Menu Links + Store Address -->
+      <div class="py-12 grid grid-cols-1 md:grid-cols-12 gap-10">
+        <!-- Col 1: Live Order Tracker (Exact Protees "TRACK YOUR ORDER" box) -->
+        <div class="md:col-span-5" id="order-tracker-box">
+          <div class="text-[11px] font-extrabold tracking-[0.22em] text-neutral-400 uppercase mb-3">
+            TRACK YOUR ORDER (DEMO)
+          </div>
+          <form onsubmit="handleTrackOrder(event)" class="flex items-center gap-2 max-w-md">
+            <input id="trackOrderInput"
+                   type="text"
+                   placeholder="Order ID (e.g. YM-1042) or Phone"
+                   class="w-full bg-[#161616] border border-white/15 focus:border-brand-orange rounded-full px-4 py-3 text-xs sm:text-sm text-white placeholder-neutral-500 outline-none transition" />
+            <button type="submit" class="shrink-0 bg-brand-red hover:bg-brand-orange text-white font-condensed font-bold text-xs tracking-widest uppercase px-6 py-3.5 rounded-full transition">
+              TRACK →
+            </button>
+          </form>
+
+          <!-- Live Tracking Result Card -->
+          <div id="trackResultCard" class="hidden mt-4 max-w-md rounded-2xl bg-[#161616] border border-brand-orange/40 p-4 text-xs">
+            <div class="flex items-center justify-between mb-2">
+              <span id="trackResultId" class="font-extrabold text-brand-orange">ORDER #YM-1042</span>
+              <span id="trackResultBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">OUT FOR DELIVERY</span>
+            </div>
+            <p id="trackResultDesc" class="text-neutral-300 leading-relaxed">
+              Rider has picked up your hot momos from Firdous Market, Block J Gulberg III. Estimated arrival: 12 mins.
+            </p>
+          </div>
+
+          <!-- Social Buttons -->
+          <div class="flex items-center gap-3 mt-6">
+            <a href="https://instagram.com/yours_momos" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/5 hover:bg-brand-orange border border-white/10 flex items-center justify-center text-white transition">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/923298830406" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-white/5 hover:bg-emerald-600 border border-white/10 flex items-center justify-center text-white transition">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="tel:03298830406" aria-label="Call Us" class="w-10 h-10 rounded-full bg-white/5 hover:bg-brand-orange border border-white/10 flex items-center justify-center text-white transition">
+              <i class="fa-solid fa-phone"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Menu Categories -->
+        <div class="md:col-span-3">
+          <div class="text-[11px] font-extrabold tracking-[0.22em] text-neutral-400 uppercase mb-3">
+            OUR MENU
+          </div>
+          <ul class="space-y-2.5 text-xs font-bold tracking-wider uppercase text-neutral-300">
+            <li><button onclick="jumpToMenuCategory('Steam Momos')" class="hover:text-brand-orange transition">STEAM MOMOS</button></li>
+            <li><button onclick="jumpToMenuCategory('Fried Momos')" class="hover:text-brand-orange transition">FRIED KURKURE MOMOS</button></li>
+            <li><button onclick="jumpToMenuCategory('Pasta')" class="hover:text-brand-orange transition">CHICKEN ALFREDO PASTA</button></li>
+            <li><button onclick="jumpToMenuCategory('Fries')" class="hover:text-brand-orange transition">CRISPY MASALA FRIES</button></li>
+            <li><button onclick="jumpToMenuCategory('Loaded Fries')" class="hover:text-brand-orange transition">LOADED CHEESE FRIES</button></li>
+            <li><a href="#platters-section" class="hover:text-brand-orange transition">PLATTERS &amp; DEALS</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Outlet Address & Contact -->
+        <div class="md:col-span-4">
+          <div class="text-[11px] font-extrabold tracking-[0.22em] text-neutral-400 uppercase mb-3">
+            VISIT OR ORDER NOW
+          </div>
+          <p class="text-sm text-neutral-300 leading-relaxed">
+            <strong class="text-white block mb-1">Yours Momos — Gulberg III</strong>
+            Firdous Market near K2 Chinese, Block J Gulberg III, Lahore, Pakistan
+          </p>
+          <div class="mt-4 space-y-1.5 text-xs text-neutral-400">
+            <div><i class="fa-solid fa-phone text-brand-orange w-4"></i> <a href="tel:03298830406" class="text-white font-bold hover:text-brand-orange">0329-8830406</a> (Delivery &amp; Takeaway)</div>
+            <div><i class="fa-brands fa-instagram text-brand-orange w-4"></i> <a href="https://instagram.com/yours_momos" target="_blank" rel="noopener noreferrer" class="hover:text-white">@yours_momos</a></div>
+            <div><i class="fa-regular fa-clock text-brand-orange w-4"></i> Open Daily: 4:00 PM – 2:00 AM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright + Hashtag + Back to Top -->
+      <div class="py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <div>© 2026 Yours Momos Lahore. All rights reserved.</div>
+        <div class="font-bold text-brand-orange tracking-wider">#YoursMomosLahore</div>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white font-bold tracking-wider uppercase text-[11px] transition">
+          BACK TO TOP ↑
+        </button>
+      </div>
+    </div>
+
+    <!-- Giant Edge-to-Edge Watermark Brand Name (Exact Protees Footer Signature) -->
+    <div class="w-full overflow-hidden select-none pointer-events-none pt-2">
+      <div class="font-display text-[17.5vw] leading-[0.76] uppercase tracking-tighter text-center text-white/[0.06] whitespace-nowrap">
+        YOURS MOMOS
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 10. INTERACTIVE CART & WHATSAPP CHECKOUT DRAWER                     -->
+  <!-- ===================================================================== -->
+  <div id="cartDrawerOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[60] hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#121212] text-white border-l border-white/15 z-[70] translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-white/10 flex items-center justify-between bg-[#0D0D0D]">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-bag-shopping text-brand-orange text-lg"></i>
+        <h3 class="font-display text-2xl uppercase tracking-wide">YOUR ORDER BAG</h3>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- 15% Discount Progress Bar -->
+    <div id="discountProgressBanner" class="px-5 py-3 bg-gradient-to-r from-brand-red/20 to-brand-orange/20 border-b border-white/10 text-xs">
+      <!-- Updated dynamically by JS -->
+    </div>
+
+    <!-- Cart Items Scroll Area -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Populated dynamically by JS -->
+    </div>
+
+    <!-- Checkout Form & Summary Footer -->
+    <div id="cartFooterSection" class="p-5 border-t border-white/10 bg-[#0D0D0D] space-y-4">
+      <!-- Order Mode Toggle: Delivery vs Takeaway -->
+      <div class="grid grid-cols-2 gap-2 bg-[#1A1A1A] p-1 rounded-xl border border-white/10">
+        <button type="button" id="modeDeliveryBtn" onclick="setOrderMode('Delivery')" class="py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-brand-orange text-white transition">
+          <i class="fa-solid fa-motorcycle mr-1"></i> Delivery
+        </button>
+        <button type="button" id="modeTakeawayBtn" onclick="setOrderMode('Takeaway')" class="py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider text-neutral-400 hover:text-white transition">
+          <i class="fa-solid fa-store mr-1"></i> Takeaway
+        </button>
+      </div>
+
+      <!-- Customer Quick Details -->
+      <div class="space-y-2">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="custName" type="text" placeholder="Your Name *" class="w-full bg-[#1A1A1A] border border-white/15 focus:border-brand-orange rounded-xl px-3 py-2.5 text-xs text-white placeholder-neutral-500 outline-none" />
+          <input id="custPhone" type="tel" placeholder="Phone (03XX-XXXXXXX) *" class="w-full bg-[#1A1A1A] border border-white/15 focus:border-brand-orange rounded-xl px-3 py-2.5 text-xs text-white placeholder-neutral-500 outline-none" />
+        </div>
+        <input id="custAddress" type="text" placeholder="Lahore Delivery Address (Block / Street / Area) *" class="w-full bg-[#1A1A1A] border border-white/15 focus:border-brand-orange rounded-xl px-3 py-2.5 text-xs text-white placeholder-neutral-500 outline-none" />
+      </div>
+
+      <!-- Totals Breakdown -->
+      <div class="space-y-1.5 text-xs border-t border-white/10 pt-3">
+        <div class="flex justify-between text-neutral-400">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">Rs. 0</span>
+        </div>
+        <div id="cartDiscountRow" class="hidden justify-between text-emerald-400 font-bold">
+          <span>15% Platter/Order Discount</span>
+          <span id="cartDiscountAmt">- Rs. 0</span>
+        </div>
+        <div class="flex justify-between text-neutral-400">
+          <span>Delivery Fee (Lahore)</span>
+          <span id="cartDeliveryFee">Rs. 150</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-white pt-1.5 border-t border-white/10">
+          <span>Total Payable</span>
+          <span id="cartGrandTotal" class="text-brand-orange">Rs. 0</span>
+        </div>
+      </div>
+
+      <!-- Primary WhatsApp Checkout + Instant Order Button -->
+      <div class="grid grid-cols-1 gap-2">
+        <button onclick="checkoutViaWhatsApp()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-condensed font-bold text-sm tracking-widest uppercase flex items-center justify-center gap-2 shadow-lg transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>ORDER VIA WHATSAPP (0329-8830406)</span>
+        </button>
+        <button onclick="placeInstantOrder()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-brand-orange text-white font-condensed font-bold text-xs tracking-widest uppercase transition">
+          PLACE INSTANT ORDER &amp; GET TRACKING ID
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOM PLATTER BUILDER MODAL ("MAKE YOUR OWN PLATTER — 15% OFF")       -->
+  <!-- ===================================================================== -->
+  <div id="platterBuilderModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[80] hidden items-center justify-center p-4">
+    <div class="bg-[#141414] border border-white/15 rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-5 sm:p-6 bg-gradient-to-r from-brand-red to-brand-orange text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold tracking-[0.22em] uppercase bg-black/25 px-2.5 py-1 rounded-full">CUSTOM DEAL BUILDER</span>
+          <h3 class="font-display text-3xl uppercase tracking-wide mt-1">MAKE YOUR OWN PLATTER</h3>
+        </div>
+        <button onclick="closePlatterBuilder()" class="w-9 h-9 rounded-full bg-black/30 hover:bg-black text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-3" id="builderItemsList">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <div class="p-5 bg-[#0D0D0D] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div id="builderStatusText" class="text-xs font-bold text-neutral-300">
+            Add items worth <span class="text-brand-orange">Rs. 1,500+</span> to unlock <span class="text-emerald-400">15% OFF</span>!
+          </div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="builderTotalDisplay" class="font-display text-3xl text-white">Rs. 0</span>
+            <span id="builderOriginalDisplay" class="text-xs text-neutral-500 line-through hidden">Rs. 0</span>
+          </div>
+        </div>
+        <button onclick="addCustomPlatterToCart()" class="bg-brand-orange hover:bg-white text-white hover:text-black font-condensed font-bold text-sm tracking-widest uppercase px-6 py-3.5 rounded-full transition">
+          ADD CUSTOM PLATTER TO BAG →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- QUICK SEARCH MODAL                                                    -->
+  <!-- ===================================================================== -->
+  <div id="searchModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[80] hidden items-start justify-center pt-20 p-4">
+    <div class="bg-[#141414] border border-white/15 rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-white/10 flex items-center gap-3">
+        <i class="fa-solid fa-magnifying-glass text-brand-orange"></i>
+        <input id="quickSearchInput" oninput="renderSearchResults()" type="text" placeholder="Search Steam Momos, Kurkure, Alfredo Pasta, Loaded Fries..." class="w-full bg-transparent text-sm text-white placeholder-neutral-500 outline-none" />
+        <button onclick="closeSearchModal()" class="text-neutral-400 hover:text-white px-2">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="quickSearchResults" class="max-h-80 overflow-y-auto p-3 space-y-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+</body>
+</html>
